@@ -3,6 +3,7 @@ import {
   Building2,
   CalendarDays,
   ClipboardCheck,
+  BookOpenText,
   FileCheck2,
   FileText,
   Gauge,
@@ -131,6 +132,13 @@ export const navItems: NavItem[] = [
     icon: Scale,
     group: "Quality Management",
     description: "Review inputs, decisions and downstream actions.",
+  },
+  {
+    to: "/qms/clauses",
+    label: "Control Library",
+    icon: BookOpenText,
+    group: "Quality Management",
+    description: "Govern clauses and templates, then assemble mapped process drafts.",
   },
   {
     to: "/reports",

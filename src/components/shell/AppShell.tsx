@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState, type ReactNode } from "react";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import {
   Bell,
   Bot,
@@ -9,6 +9,7 @@ import {
   Menu,
   Moon,
   Plus,
+  LogOut,
   Search,
   ShieldCheck,
   Sun,
@@ -138,11 +139,39 @@ export function AppShell({ children }: { children: ReactNode }) {
   const s = useAppState();
   const me = useCurrentPerson();
   const navigate = useNavigate();
+  const pathname = useLocation({ select: (location) => location.pathname });
   const [mobileOpen, setMobileOpen] = useState(false);
   const role = roles.find((r) => r.id === s.roleId)!;
+  const displayName = s.accountName || me.name;
+  const displayInitials = displayName
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+  const isAuthRoute = pathname === "/login" || pathname === "/login/";
   const notifCount =
     regulatoryAlerts.filter((a) => a.status === "awaiting-impact-assessment").length +
     calendarTasks.filter((t) => t.status === "overdue").length;
+
+  useEffect(() => {
+    if (s.authReady && !s.authenticated && !isAuthRoute) {
+      void navigate({ to: "/login" });
+    }
+  }, [isAuthRoute, navigate, s.authReady, s.authenticated]);
+
+  if (isAuthRoute) return <>{children}</>;
+
+  if (!s.authReady || !s.authenticated) {
+    return (
+      <div className="grid min-h-screen place-items-center bg-background">
+        <div className="flex items-center gap-3 text-sm text-muted-foreground">
+          <span className="size-5 animate-spin rounded-full border-2 border-primary/20 border-t-primary" />
+          Securing your compliance workspace…
+        </div>
+      </div>
+    );
+  }
 
   return (
     <TooltipProvider delayDuration={150}>
@@ -298,18 +327,23 @@ export function AppShell({ children }: { children: ReactNode }) {
                     aria-label="User profile and role switcher"
                   >
                     <span className="grid size-7 place-items-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground">
-                      {me.initials}
+                      {displayInitials || me.initials}
                     </span>
                     <span className="hidden text-left leading-tight xl:block">
-                      <span className="block text-xs font-medium">{me.name}</span>
+                      <span className="block text-xs font-medium">{displayName}</span>
                       <span className="block text-[10px] text-muted-foreground">{role.name}</span>
                     </span>
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-64">
                   <DropdownMenuLabel>
-                    {me.name}
-                    <div className="text-xs font-normal text-muted-foreground">{me.title}</div>
+                    {displayName}
+                    <div className="text-xs font-normal text-muted-foreground">
+                      {s.accountEmail}
+                    </div>
+                    <div className="mt-0.5 text-[10px] font-normal text-muted-foreground">
+                      {me.title}
+                    </div>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   <DropdownMenuSub>
@@ -329,6 +363,17 @@ export function AppShell({ children }: { children: ReactNode }) {
                   </DropdownMenuSub>
                   <DropdownMenuItem onSelect={() => s.setDark(!s.dark)}>
                     {s.dark ? "Light" : "Dark"} theme
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    className="text-critical focus:bg-critical-soft focus:text-critical"
+                    onSelect={() => {
+                      s.logout();
+                      void navigate({ to: "/login" });
+                    }}
+                  >
+                    <LogOut className="size-4" />
+                    Log out
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>

@@ -17,6 +17,7 @@ import { Route as CommandCenterRouteImport } from './routes/command-center'
 import { Route as EhsRouteImport } from './routes/ehs'
 import { Route as EvidenceRouteImport } from './routes/evidence'
 import { Route as LabourRouteImport } from './routes/labour'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as MyWorkRouteImport } from './routes/my-work'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as ReportsRouteImport } from './routes/reports'
@@ -30,6 +31,7 @@ import { Route as ObligationsIndexRouteImport } from './routes/obligations.index
 import { Route as ObligationsIdRouteImport } from './routes/obligations.$id'
 import { Route as QmsAuditsRouteImport } from './routes/qms.audits'
 import { Route as QmsCapaRouteImport } from './routes/qms.capa'
+import { Route as QmsClausesRouteImport } from './routes/qms.clauses'
 import { Route as QmsDocumentsRouteImport } from './routes/qms.documents'
 import { Route as QmsManagementReviewsRouteImport } from './routes/qms.management-reviews'
 import { Route as QmsRisksRouteImport } from './routes/qms.risks'
@@ -106,6 +108,11 @@ const LabourRoute = LabourRouteImport.update({
   path: '/labour',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MyWorkRoute = MyWorkRouteImport.update({
   id: '/my-work',
   path: '/my-work',
@@ -169,6 +176,11 @@ const QmsAuditsRoute = QmsAuditsRouteImport.update({
 const QmsCapaRoute = QmsCapaRouteImport.update({
   id: '/qms/capa',
   path: '/qms/capa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QmsClausesRoute = QmsClausesRouteImport.update({
+  id: '/qms/clauses',
+  path: '/qms/clauses',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QmsDocumentsRoute = QmsDocumentsRouteImport.update({
@@ -360,6 +372,7 @@ export interface FileRoutesByFullPath {
   '/ehs': typeof EhsRouteWithChildren
   '/evidence': typeof EvidenceRoute
   '/labour': typeof LabourRouteWithChildren
+  '/login': typeof LoginRoute
   '/my-work': typeof MyWorkRoute
   '/notifications': typeof NotificationsRoute
   '/reports': typeof ReportsRouteWithChildren
@@ -371,6 +384,7 @@ export interface FileRoutesByFullPath {
   '/obligations/$id': typeof ObligationsIdRoute
   '/qms/audits': typeof QmsAuditsRouteWithChildren
   '/qms/capa': typeof QmsCapaRouteWithChildren
+  '/qms/clauses': typeof QmsClausesRoute
   '/qms/documents': typeof QmsDocumentsRouteWithChildren
   '/qms/management-reviews': typeof QmsManagementReviewsRouteWithChildren
   '/qms/risks': typeof QmsRisksRouteWithChildren
@@ -418,6 +432,7 @@ export interface FileRoutesByTo {
   '/ehs': typeof EhsRouteWithChildren
   '/evidence': typeof EvidenceRoute
   '/labour': typeof LabourRouteWithChildren
+  '/login': typeof LoginRoute
   '/my-work': typeof MyWorkRoute
   '/notifications': typeof NotificationsRoute
   '/reports': typeof ReportsRouteWithChildren
@@ -429,6 +444,7 @@ export interface FileRoutesByTo {
   '/obligations/$id': typeof ObligationsIdRoute
   '/qms/audits': typeof QmsAuditsRouteWithChildren
   '/qms/capa': typeof QmsCapaRouteWithChildren
+  '/qms/clauses': typeof QmsClausesRoute
   '/qms/documents': typeof QmsDocumentsRouteWithChildren
   '/qms/management-reviews': typeof QmsManagementReviewsRouteWithChildren
   '/qms/risks': typeof QmsRisksRouteWithChildren
@@ -477,6 +493,7 @@ export interface FileRoutesById {
   '/ehs': typeof EhsRouteWithChildren
   '/evidence': typeof EvidenceRoute
   '/labour': typeof LabourRouteWithChildren
+  '/login': typeof LoginRoute
   '/my-work': typeof MyWorkRoute
   '/notifications': typeof NotificationsRoute
   '/reports': typeof ReportsRouteWithChildren
@@ -488,6 +505,7 @@ export interface FileRoutesById {
   '/obligations/$id': typeof ObligationsIdRoute
   '/qms/audits': typeof QmsAuditsRouteWithChildren
   '/qms/capa': typeof QmsCapaRouteWithChildren
+  '/qms/clauses': typeof QmsClausesRoute
   '/qms/documents': typeof QmsDocumentsRouteWithChildren
   '/qms/management-reviews': typeof QmsManagementReviewsRouteWithChildren
   '/qms/risks': typeof QmsRisksRouteWithChildren
@@ -537,6 +555,7 @@ export interface FileRouteTypes {
     | '/ehs'
     | '/evidence'
     | '/labour'
+    | '/login'
     | '/my-work'
     | '/notifications'
     | '/reports'
@@ -548,6 +567,7 @@ export interface FileRouteTypes {
     | '/obligations/$id'
     | '/qms/audits'
     | '/qms/capa'
+    | '/qms/clauses'
     | '/qms/documents'
     | '/qms/management-reviews'
     | '/qms/risks'
@@ -595,6 +615,7 @@ export interface FileRouteTypes {
     | '/ehs'
     | '/evidence'
     | '/labour'
+    | '/login'
     | '/my-work'
     | '/notifications'
     | '/reports'
@@ -606,6 +627,7 @@ export interface FileRouteTypes {
     | '/obligations/$id'
     | '/qms/audits'
     | '/qms/capa'
+    | '/qms/clauses'
     | '/qms/documents'
     | '/qms/management-reviews'
     | '/qms/risks'
@@ -653,6 +675,7 @@ export interface FileRouteTypes {
     | '/ehs'
     | '/evidence'
     | '/labour'
+    | '/login'
     | '/my-work'
     | '/notifications'
     | '/reports'
@@ -664,6 +687,7 @@ export interface FileRouteTypes {
     | '/obligations/$id'
     | '/qms/audits'
     | '/qms/capa'
+    | '/qms/clauses'
     | '/qms/documents'
     | '/qms/management-reviews'
     | '/qms/risks'
@@ -712,6 +736,7 @@ export interface RootRouteChildren {
   EhsRoute: typeof EhsRouteWithChildren
   EvidenceRoute: typeof EvidenceRoute
   LabourRoute: typeof LabourRouteWithChildren
+  LoginRoute: typeof LoginRoute
   MyWorkRoute: typeof MyWorkRoute
   NotificationsRoute: typeof NotificationsRoute
   ReportsRoute: typeof ReportsRouteWithChildren
@@ -721,6 +746,7 @@ export interface RootRouteChildren {
   ObligationsIdRoute: typeof ObligationsIdRoute
   QmsAuditsRoute: typeof QmsAuditsRouteWithChildren
   QmsCapaRoute: typeof QmsCapaRouteWithChildren
+  QmsClausesRoute: typeof QmsClausesRoute
   QmsDocumentsRoute: typeof QmsDocumentsRouteWithChildren
   QmsManagementReviewsRoute: typeof QmsManagementReviewsRouteWithChildren
   QmsRisksRoute: typeof QmsRisksRouteWithChildren
@@ -785,6 +811,13 @@ declare module '@tanstack/react-router' {
       path: '/labour'
       fullPath: '/labour'
       preLoaderRoute: typeof LabourRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/my-work': {
@@ -876,6 +909,13 @@ declare module '@tanstack/react-router' {
       path: '/qms/capa'
       fullPath: '/qms/capa'
       preLoaderRoute: typeof QmsCapaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/qms/clauses': {
+      id: '/qms/clauses'
+      path: '/qms/clauses'
+      fullPath: '/qms/clauses'
+      preLoaderRoute: typeof QmsClausesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/qms/documents': {
@@ -1335,6 +1375,7 @@ const rootRouteChildren: RootRouteChildren = {
   EhsRoute: EhsRouteWithChildren,
   EvidenceRoute: EvidenceRoute,
   LabourRoute: LabourRouteWithChildren,
+  LoginRoute: LoginRoute,
   MyWorkRoute: MyWorkRoute,
   NotificationsRoute: NotificationsRoute,
   ReportsRoute: ReportsRouteWithChildren,
@@ -1344,6 +1385,7 @@ const rootRouteChildren: RootRouteChildren = {
   ObligationsIdRoute: ObligationsIdRoute,
   QmsAuditsRoute: QmsAuditsRouteWithChildren,
   QmsCapaRoute: QmsCapaRouteWithChildren,
+  QmsClausesRoute: QmsClausesRoute,
   QmsDocumentsRoute: QmsDocumentsRouteWithChildren,
   QmsManagementReviewsRoute: QmsManagementReviewsRouteWithChildren,
   QmsRisksRoute: QmsRisksRouteWithChildren,
